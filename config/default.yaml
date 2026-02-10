@@ -1,0 +1,45 @@
+# DSPy Optimization Pipeline Configuration
+# ==========================================
+
+# Model settings
+model:
+  name: "connections"
+  provider: "gemini"
+  model_name: "gemini-2.0-flash-exp"
+  max_tokens: 8192
+  temperature: 0.7
+
+# Data settings
+data:
+  connections_csv_path: "data/Connections_Data.csv"
+  train_test_split: 0.25
+  eval_subset_size: 10
+  seed: 42
+
+# Optimization settings
+optimization:
+  enabled: true
+  optimizer: "MIPROv2"
+  auto_mode: "light"  # light, medium, or heavy
+  performance_threshold: 0.3
+  improvement_threshold: 0.05
+  num_threads: 4
+
+# Evaluation settings
+evaluation:
+  num_threads: 4
+  accuracy_alert_threshold: 0.65
+  deployment_min_success_rate: 0.60
+  deployment_min_improvement: 0.05
+  deployment_min_above_random: 0.25
+
+# Paths
+paths:
+  models_dir: "./models"
+  logs_dir: "./logs"
+  data_dir: "./data"
+
+# Dagster settings
+dagster:
+  host: "localhost"
+  port: 3000
